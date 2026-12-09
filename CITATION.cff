@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Kosmic: Modular C++20 Early-Universe Lattice & Gravitational-Wave Simulation Engine"
+message: "If you use Kosmic in scientific research, please cite this software using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-11-28"
+license: Apache-2.0
+authors:
+  - name: "Amir H. Ebrahimnejad"
+keywords:
+  - cosmology
+  - lattice-field-theory
+  - gravitational-waves
+  - topological-defects
+  - phase-transitions
+  - c++20
+abstract: >-
+  Kosmic is a greenfield, Apache-2.0 licensed C++20 scientific simulation engine for
+  early-universe cosmology, supporting self-consistent FLRW scalar and inflation dynamics,
+  Abelian-Higgs gauge-defect networks, Euclidean bounce solvers, gravitational-wave
+  spectral/UETC pipelines, SHA-256 verified atomic binary checkpoints, portable Kokkos/MPI
+  HPC abstractions, and a decoupled Python/Jupyter analysis toolkit.

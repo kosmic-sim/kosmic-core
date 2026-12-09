@@ -1,0 +1,15 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "tier1-strict-asan",
+      "displayName": "Tier-1 Linux Strict IEEE-754 + ASan/UBSan",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS": "-fno-fast-math -ffp-contract=off -fsanitize=address,undefined -fno-omit-frame-pointer"
+      }
+    }
+  ]
+}
