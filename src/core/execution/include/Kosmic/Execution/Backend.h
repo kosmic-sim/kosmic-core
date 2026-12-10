@@ -34,6 +34,17 @@ concept StorageHandle = std::default_initializable<H> && std::copyable<H> &&
                           { h[i] } -> std::same_as<T &>;
                         };
 
+
+/// Optional capability: bulk synchronous copies between a buffer and host memory, for I/O.
+/// Range outside the buffer throws std::out_of_range; count == 0 is a no-op.
+template <typename H, typename T>
+concept HostCopyableBuffer =
+    StorageHandle<H, T> &&
+    requires(const H &h, std::size_t first, std::size_t count, T *dst, const T *src) {
+      h.copyToHost(first, count, dst);
+      h.copyFromHost(first, count, src);
+    };
+
 // ─── Policies
 // ───────────────────────────────────────────────────────────────
 

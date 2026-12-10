@@ -25,6 +25,7 @@ add_subdirectory(theory)
 add_subdirectory(law)
 add_subdirectory(execution)
 add_subdirectory(configuration)
+add_subdirectory(serialization)
 add_subdirectory(operators)
 add_subdirectory(context)
 add_subdirectory(evolution)
@@ -44,6 +45,7 @@ target_link_libraries(kosmic_core INTERFACE
   Kosmic::Law
   Kosmic::Execution
   Kosmic::Configuration
+  Kosmic::Serialization
   Kosmic::Operators
   Kosmic::Context
   Kosmic::Evolution

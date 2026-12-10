@@ -3,12 +3,15 @@
 #include <Kosmic/Execution/Backend.h>
 
 #include <algorithm>
+#include <cstddef>
 #include <memory>
+#include <stdexcept>
 #include <string>
+#include <string_view>
 
 namespace kosmic::core::execution {
 
-/// Host buffer with handle semantics (shared ownership).
+/// Host buffer with handle semantics (shared ownership) and host-copy I/O.
 template <typename T> class HostBuffer {
 public:
   HostBuffer() = default;
@@ -27,7 +30,26 @@ public:
     return copy;
   }
 
+  /// Copies [first, first + count) into dst. Throws std::out_of_range if out of bounds.
+  void copyToHost(std::size_t first, std::size_t count, T *dst) const {
+    checkRange(first, count);
+    if (count == 0) return;
+    std::copy_n(data_.get() + first, count, dst);
+  }
+
+  /// Copies count values from src into [first, first + count). Throws std::out_of_range if out of bounds.
+  void copyFromHost(std::size_t first, std::size_t count, const T *src) const {
+    checkRange(first, count);
+    if (count == 0) return;
+    std::copy_n(src, count, data_.get() + first);
+  }
+
 private:
+  void checkRange(std::size_t first, std::size_t count) const {
+    if (first > size_ || count > size_ - first)
+      throw std::out_of_range("HostBuffer: range exceeds the buffer");
+  }
+
   std::shared_ptr<T[]> data_;
   std::size_t size_ = 0;
   std::string label_;

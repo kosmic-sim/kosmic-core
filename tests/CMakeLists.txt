@@ -152,3 +152,9 @@ kosmic_add_test(SimulationSetup
 kosmic_add_compile_fail_test(MismatchedStage0Config
   core/setup/compile_fail/MismatchedStage0Config.cc
   Kosmic::Setup Kosmic::Simulation Kosmic::Stage Kosmic::Configuration Kosmic::Execution Kosmic::Lattice Kosmic::Spacetime Kosmic::Theory)
+
+# ─── Serialization ───────────────────────────────────────────────────────────
+
+kosmic_add_test(Serialization
+  core/serialization/Serialization.cc
+  Kosmic::Core)
